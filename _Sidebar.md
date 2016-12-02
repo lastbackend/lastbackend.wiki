@@ -1,5 +1,4 @@
 **About**
-* [[Last.Backend]]
 
 **Getting Started**
 
