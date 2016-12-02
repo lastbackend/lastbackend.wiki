@@ -1,3 +1,9 @@
+[User](https://github.com/lastbackend/lastbackend/wiki/REST-API#user)
+[Project](https://github.com/lastbackend/lastbackend/wiki/REST-API#project)
+[Service](https://github.com/lastbackend/lastbackend/wiki/REST-API#service)
+[Tempalte](https://github.com/lastbackend/lastbackend/wiki/REST-API#template)
+
+
 # User
 ### Object structure
 **Paramrters:**
@@ -8,7 +14,7 @@
 | username     | string  | account name                                        |
 | email        | string  | account email                                       |
 | gravatar     | string  | gravatar hash identificator                         |
-| balance      | float32 | information about account balance                   |
+| balance      | float   | information about account balance                   |
 | organization | boolean | type account                                        |
 | profile      | object  | information about account profile                   |
 | created      | string  | informationwhen about the account was created       |
