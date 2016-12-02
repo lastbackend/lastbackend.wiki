@@ -1,0 +1,1 @@
+This project is licensed using the  Apache License Version 2.0. For the full project license, see the [LICENSE](https://github.com/lastbackend/lastbackend/blob/master/LICENSE) file.
