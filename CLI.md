@@ -3,7 +3,7 @@ The LB CLI exposes commands for managing your services, as well as lower level t
 This topic guides you through getting started with the CLI, including installation and logging in to create your first project.
 
 > [User session](https://github.com/lastbackend/lastbackend/wiki/CLI#user-session) <br>
-> [Project](https://github.com/lastbackend/lastbackend/wiki/CLI#service) <br>
+> [Project](https://github.com/lastbackend/lastbackend/wiki/CLI#project) <br>
 > [Service](https://github.com/lastbackend/lastbackend/wiki/CLI#service) <br>
 > [Template](https://github.com/lastbackend/lastbackend/wiki/CLI#template) <br>
 
