@@ -2,3 +2,5 @@
 * [[REST API]]
 * [[CLI]]
  * [[User]]
+ * [[Project]]
+ * [[Service]]
