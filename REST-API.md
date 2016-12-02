@@ -226,7 +226,7 @@ Errors:
 POST /project HTTP/1.1
 Authorization: Bearer <token>
 {
-  "name": "test-project"
+  "name": "test-project",
   "description": "this description info about this project",
   "template": {
     "name": "mysql-wordpress",
@@ -237,7 +237,7 @@ Authorization: Bearer <token>
 **`RESPONSE`**
 ```JSON
 HTTP/1.1 200 OK
-Content-Type: application/json
+Content-Type: application/json:
 {
   "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
   "name": "test-project",
