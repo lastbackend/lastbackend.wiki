@@ -42,7 +42,7 @@
 
 ***
 
-# Sign up
+### Sign up
 **Request parameters:**
 
 Body:  
@@ -85,7 +85,7 @@ Content-Type: application/json
 }
 ```
 
-# Sign in
+### Sign in
 **Request parameters:**
 
 Body:  
@@ -124,7 +124,7 @@ Content-Type: application/json
 }
 ```
 
-# Get
+### Get
 **Request parameters:**
 
 Status codes:
