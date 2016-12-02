@@ -31,7 +31,7 @@ The LB Origin API exposes operations for managing an enterprise Kubernetes clust
 | last_name    | string  | a surname or family name or not using if account have organization type       |
 | company      | string  | company name where you working or not using if account have organization type |
 
-```JSON
+```json
 {
   "id": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
   "username": "demo",
@@ -54,7 +54,7 @@ The LB Origin API exposes operations for managing an enterprise Kubernetes clust
 ### Sign up
 **Request parameters:**
 
-Body:  
+Body:
 * username - name that uniquely identifies you in system
 * email - your e-mail address
 * password - a secret word or phrase that must be used to gain admission to a platform
@@ -77,7 +77,7 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 POST /user HTTP/1.1
 Content-Type: application/json
 {
@@ -87,7 +87,7 @@ Content-Type: application/json
 }
 ```
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -98,7 +98,7 @@ Content-Type: application/json
 ### Sign in
 **Request parameters:**
 
-Body:  
+Body:
 * login - username or email
 * password - a secret word or phrase that must be used to gain admission to a system
 
@@ -119,7 +119,7 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 POST /session HTTP/1.1
 Content-Type: application/json
 {
@@ -128,7 +128,7 @@ Content-Type: application/json
 }
 ```
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -151,12 +151,12 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 GET /user HTTP/1.1
 Authorization: Bearer <token>
 ```
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -193,7 +193,7 @@ Content-Type: application/json
 | created     | string | information when about the project was created      |
 | updated     | string | information when about the project was last updated |
 
-```JSON
+```json
 {
   "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
   "user": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
@@ -209,7 +209,7 @@ Content-Type: application/json
 ### Create
 **Request parameters:**
 
-Body:  
+Body:
 * name - project unique name
 * description - project description info
 * template (opts)
@@ -253,13 +253,13 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 GET /project/{id} HTTP/1.1
 Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -284,13 +284,13 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 GET /project HTTP/1.1
 Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 [{
@@ -329,7 +329,7 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 PUT /project/{id} HTTP/1.1
 Authorization: Bearer <token>
 {
@@ -339,7 +339,7 @@ Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -371,13 +371,13 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 DELETE /project/{id} HTTP/1.1
 Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
@@ -396,7 +396,7 @@ Content-Type: application/json
 | name    | string | service name                 |
 | config  | object | configuration settings       |
 
-```JSON
+```json
 {
   "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
   "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
@@ -412,7 +412,7 @@ Content-Type: application/json
 ### Create
 **Request parameters:**
 
-Body:  
+Body:
 * name - unique name in project
 
 **Response parameters:**
@@ -436,7 +436,7 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 POST /service HTTP/1.1
 Authorization: Bearer <token>
 {
@@ -445,7 +445,7 @@ Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -477,13 +477,13 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 GET /service/{id} HTTP/1.1
 Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -504,7 +504,7 @@ Content-Type: application/json
 | name    | string | service name                 |
 | config  | object | configuration settings       |
 
-```JSON
+```json
 {
   "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
   "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
@@ -520,7 +520,7 @@ Content-Type: application/json
 ### Create
 **Request parameters:**
 
-Body:  
+Body:
 * name - unique name in project
 
 **Response parameters:**
@@ -544,7 +544,7 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 POST /service HTTP/1.1
 Authorization: Bearer <token>
 {
@@ -553,7 +553,7 @@ Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -577,13 +577,13 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 GET /service HTTP/1.1
 Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 [{
@@ -598,7 +598,7 @@ Content-Type: application/json
 ### Update
 **Request parameters:**
 
-Body:  
+Body:
 * name - unique name in project
 
 **Response parameters:**
@@ -620,7 +620,7 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 PUT /service/{id} HTTP/1.1
 Authorization: Bearer <token>
 {
@@ -629,7 +629,7 @@ Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
@@ -661,13 +661,13 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 DELETE /service/{id} HTTP/1.1
 Authorization: Bearer <token>
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
@@ -683,7 +683,7 @@ Content-Type: application/json
 |-----------------|-------|---------------------------|
 | <template-name> | array | list versions by template |
 
-```JSON
+```json
 {
   "mysql-wordpress": [
     "latest"
@@ -707,12 +707,12 @@ Errors:
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
-```JSON
+```bash
 GET /jumpstart HTTP/1.1
 ```
 
 **`RESPONSE`**
-```JSON
+```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
