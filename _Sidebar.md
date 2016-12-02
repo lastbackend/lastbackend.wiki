@@ -4,3 +4,4 @@
  * [[User]]
  * [[Project]]
  * [[Service]]
+ * [[Template]]
