@@ -3,7 +3,7 @@
 **Paramrters:**
 
 |     Name     |   Type  |                     Description                     |
-|:------------:|:-------:|:---------------------------------------------------:|
+|--------------|---------|-----------------------------------------------------|
 | id           | string  | unique identificator                                |
 | username     | string  | account name                                        |
 | email        | string  | account email                                       |
@@ -17,7 +17,7 @@
 **Profile:**
 
 |     Name     |   Type  |                                  Description                                  |
-|:------------:|:-------:|:-----------------------------------------------------------------------------:|
+|--------------|---------|-------------------------------------------------------------------------------|
 | first_name   | string  | personal name or organization name if account have organization type          |
 | last_name    | string  | a surname or family name or not using if account have organization type       |
 | company      | string  | company name where you working or not using if account have organization type |
@@ -174,7 +174,7 @@ Content-Type: application/json
 **Paramrters:**
 
 | Name        | Type   | Description                                         |
-|:-----------:|:------:|:---------------------------------------------------:|
+|-------------|--------|-----------------------------------------------------|
 | id          | string | unique identificator                                |
 | user        | string | user unique identificator                           |
 | name        | string | project name                                        |
@@ -227,7 +227,7 @@ POST /project HTTP/1.1
 Authorization: Bearer <token>
 {
   "name": "test-project"
-  "description": "this description info about this project"
+  "description": "this description info about this project",
   "template": {
     "name": "mysql-wordpress",
     "version": "latest"
