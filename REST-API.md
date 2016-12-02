@@ -24,19 +24,19 @@
 
 ```JSON
 {
-	"id": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
-	"username": "demo",
-	"email": "demo@lastbackend.com",
-	"gravatar": "e496e1534d71eabe640f6a0d0440c2c0",
-	"balance": 10.0,
-	"organization": false,
-	"profile": {
-		"first_name": "Jacob",
-		"last_name": "Wilson",
-		"company": "Last.Backend"
-	},
-	"created": "2014-01-16T07:38:28.45Z",
-	"updated": "2014-01-16T07:38:28.45Z"
+  "id": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
+  "username": "demo",
+  "email": "demo@lastbackend.com",
+  "gravatar": "e496e1534d71eabe640f6a0d0440c2c0",
+  "balance": 10.0,
+  "organization": false,
+  "profile": {
+    "first_name": "Jacob",
+    "last_name": "Wilson",
+    "company": "Last.Backend"
+  },
+  "created": "2014-01-16T07:38:28.45Z",
+  "updated": "2014-01-16T07:38:28.45Z"
 }
 ```
 
@@ -49,7 +49,8 @@ Body:
 * username - name that uniquely identifies you in system
 * email - your e-mail address
 * password - a secret word or phrase that must be used to gain admission to a platform
-* Response parameters:
+
+** Response parameters:**
 
 Status codes:
 * 200 – no error
@@ -71,9 +72,9 @@ Errors:
 POST /user HTTP/1.1
 Content-Type: application/json
 {
-	"username": "demo",
-	"email": "demo@lastbackend.com",
-	"password": "Aup7TLTJmh"
+  "username": "demo",
+  "email": "demo@lastbackend.com",
+  "password": "Aup7TLTJmh"
 }
 ```
 **`RESPONSE`**
@@ -81,7 +82,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-	"token": "<token>"
+  "token": "<token>"
 }
 ```
 
@@ -91,6 +92,8 @@ Content-Type: application/json
 Body:  
 * login - username or email
 * password - a secret word or phrase that must be used to gain admission to a system
+
+** Response parameters:**
 
 Status codes:
 * 200 – no error
@@ -111,8 +114,8 @@ Errors:
 POST /session HTTP/1.1
 Content-Type: application/json
 {
-	"login": "demo",
-	"password": "Aup7TLTJmh"
+  "login": "demo",
+  "password": "Aup7TLTJmh"
 }
 ```
 **`RESPONSE`**
@@ -120,12 +123,12 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-	"token": "<token>"
+  "token": "<token>"
 }
 ```
 
 ### Get
-**Request parameters:**
+** Response parameters:**
 
 Status codes:
 * 200 – no error
@@ -148,18 +151,98 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-	"id": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
-	"username": "demo",
-	"email": "demo@lastbackend.com",
-	"gravatar": "e496e1534d71eabe640f6a0d0440c2c0",
-	"balance": 10.0,
-	"organization": false,
-	"profile": {
-		"first_name": "Jacob",
-		"last_name": "Wilson",
-		"company": "Last.Backend"
-	},
-	"created": "2014-01-16T07:38:28.45Z",
-	"updated": "2014-01-16T07:38:28.45Z"
+  "id": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
+  "username": "demo",
+  "email": "demo@lastbackend.com",
+  "gravatar": "e496e1534d71eabe640f6a0d0440c2c0",
+  "balance": 10.0,
+  "organization": false,
+  "profile": {
+    "first_name": "Jacob",
+    "last_name": "Wilson",
+    "company": "Last.Backend"
+  },
+  "created": "2014-01-16T07:38:28.45Z",
+  "updated": "2014-01-16T07:38:28.45Z"
+}
+```
+
+***
+
+# Project
+### Object structure
+**Paramrters:**
+
+| Name        | Type   | Description                                         |
+|:-----------:|:------:|:---------------------------------------------------:|
+| id          | string | unique identificator                                |
+| user        | string | user unique identificator                           |
+| name        | string | project name                                        |
+| description | string | project description                                 |
+| created     | string | information when about the project was created      |
+| updated     | string | information when about the project was last updated |
+
+```JSON
+{
+  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
+  "user": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
+  "name": "test-project",
+  "description": "test-project description",
+  "created": "2014-01-16T07:38:28.45Z",
+  "updated": "2014-01-16T07:38:28.45Z"
+}
+```
+
+***
+
+### Create
+**Request parameters:**
+
+Body:  
+* name - project unique name
+* description - project description info
+* template (opts)
+* name - template name
+* version - template version
+
+**Response parameters:**
+
+Status codes:
+* 200 – no error
+* 400 – incorrect json
+* 401 – access denied
+* 406 – bad parameter
+* 500 – server error
+
+Errors:
+* ACCESS_DENIED
+* INCORRECT_JSON
+* BAD_PARAMETER_NAME
+* NAME_NOT_UNIQUE
+* INTERNAL_SERVER_ERROR
+
+**`REQUEST`**
+```JSON
+POST /project HTTP/1.1
+Authorization: Bearer <token>
+{
+  "name": "test-project"
+  "description": "this description info about this project"
+  "template": {
+    "name": "mysql-wordpress",
+    "version": "latest"
+  }
+}
+```
+**`RESPONSE`**
+```JSON
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
+  "name": "test-project",
+  "description": "this description info about this project",
+  "created": "2014-01-16T07:38:28.45Z",
+  "updated": "2014-01-16T07:38:28.45Z"
 }
 ```
