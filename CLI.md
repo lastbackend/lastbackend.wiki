@@ -7,6 +7,8 @@ This topic guides you through getting started with the CLI, including installati
 > [Service](https://github.com/lastbackend/lastbackend/wiki/CLI#service) <br>
 > [Template](https://github.com/lastbackend/lastbackend/wiki/CLI#template) <br>
 
+
+
 # User session
 ### Sign up
 ```
@@ -37,6 +39,7 @@ Updated: 2016-10-08
 $ lb logout
 Logout successfully
 ```
+
 
 # Project
 ### Creating new project 
@@ -85,6 +88,7 @@ To delete a project:
 $ lb project <project_name> remove
 ```
 
+
 # Service
 ### Creating new service
 You can create a new service using the next command:
@@ -108,6 +112,7 @@ To delete a service:
 ```
 $ lb service <service_name> remove
 ```
+
 
 # Template
 ### Viewing templates
