@@ -33,7 +33,6 @@ $ lb logout
 Logout successfully
 ```
 
-```
 # Project
 ### Creating new project 
 You can create a new project using the next command:
@@ -79,6 +78,7 @@ While a project is in Terminating status, a user cannot add new content to the p
 To delete a project:
 ```
 $ lb project <project_name> remove
+```
 
 # Service
 ### Creating new service
