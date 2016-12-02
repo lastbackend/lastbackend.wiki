@@ -681,7 +681,7 @@ Content-Type: application/json
 
 |       Name      |  Type |        Description        |
 |-----------------|-------|---------------------------|
-| <template-name> | array | list versions by template |
+| template-name   | array | list versions by template |
 
 ```json
 {
