@@ -708,7 +708,7 @@ Errors:
 
 **`REQUEST`**
 ```bash
-GET /jumpstart HTTP/1.1
+GET /template HTTP/1.1
 ```
 
 **`RESPONSE`**
