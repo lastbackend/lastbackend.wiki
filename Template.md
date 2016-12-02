@@ -4,5 +4,8 @@ When viewing templates, you are restricted to seeing only the services you have 
 To view a templates info:
 ```
 $ lb templates
+| Name            | Version  |
+| --------------- | -------- |
+| mysql-wordpress | latest   |
 ```
 
