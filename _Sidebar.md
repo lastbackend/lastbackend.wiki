@@ -6,3 +6,5 @@
 **Development**
 
 **Documentation**
+* [[REST API]]
+* [[CLI]]
