@@ -155,6 +155,7 @@ Errors:
 GET /user HTTP/1.1
 Authorization: Bearer <token>
 ```
+
 **`RESPONSE`**
 ```bash
 HTTP/1.1 200 OK
@@ -212,9 +213,6 @@ Content-Type: application/json
 Body:
 * name - project unique name
 * description - project description info
-* template (opts)
-  * name - template name
-  * version - template version
 
 **Response parameters:**
 
@@ -379,7 +377,6 @@ Authorization: Bearer <token>
 **`RESPONSE`**
 ```bash
 HTTP/1.1 200 OK
-Content-Type: application/json
 ```
 
 ***
@@ -394,14 +391,12 @@ Content-Type: application/json
 | id      | string | unique identificator         |
 | project | string | project unique identificator |
 | name    | string | service name                 |
-| config  | object | configuration settings       |
 
 ```json
 {
   "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
   "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
   "name": "test-service",
-  "config": {},
   "created": "2014-01-16T07:38:28.45Z",
   "updated": "2014-01-16T07:38:28.45Z"
 }
@@ -494,76 +489,7 @@ Content-Type: application/json
   "updated": "2014-01-16T07:38:28.45Z"
 }
 ```
-### Object structure
-**Paramrters:**
 
-| Name    | Type   | Description                  |
-|---------|--------|------------------------------|
-| id      | string | unique identificator         |
-| project | string | project unique identificator |
-| name    | string | service name                 |
-| config  | object | configuration settings       |
-
-```json
-{
-  "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
-  "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-service",
-  "config": {},
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
-}
-```
-
-***
-
-### Create
-**Request parameters:**
-
-Body:
-* name - unique name in project
-
-**Response parameters:**
-
-Status codes:
-* 200 – no error
-* 400 – incorrect json
-* 401 – access denied
-* 404 – not found
-* 406 – bad parameter
-* 500 – server error
-
-Errors:
-* ACCESS_DENIED
-* TEMPLATE_NOT_FOUND
-* INCORRECT_JSON
-* BAD_PARAMETER_NAME
-* BAD_PARAMETER_PROJECT
-* BAD_PARAMETER_TEMPLATE_NAME
-* NAME_NOT_UNIQUE
-* INTERNAL_SERVER_ERROR
-
-**`REQUEST`**
-```bash
-POST /service HTTP/1.1
-Authorization: Bearer <token>
-{
-  "name": "test-service"
-}
-```
-
-**`RESPONSE`**
-```bash
-HTTP/1.1 200 OK
-Content-Type: application/json
-{
-  "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
-  "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-service",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
-}
-```
 ### List
 **Response parameters:**
 
@@ -669,7 +595,41 @@ Authorization: Bearer <token>
 **`RESPONSE`**
 ```bash
 HTTP/1.1 200 OK
-Content-Type: application/json
+```
+
+### Deploy
+**Request parameters**
+
+Body:
+* project - unique project id
+* target - template:version or url for git repo
+
+**Response parameters:**
+
+Status codes:
+* 200 – no error
+* 400 - incorrect json
+* 401 - access denied
+* 404 - not found
+* 406 - bad parameter
+* 500 – server error
+
+Errors:
+* ACCESS_DENIED
+* INCORRECT_JSON
+* BAD_PARAMETER_PROJECT
+* BAD_PARAMETER_TARGET
+* PROJECT_NOT_FOUND
+* INTERNAL_SERVER_ERROR
+
+**`REQUEST`**
+```bash
+POST /deploy HTTP/1.1
+```
+
+**`RESPONSE`**
+```bash
+HTTP/1.1 200 OK
 ```
 
 ***
@@ -683,7 +643,8 @@ Content-Type: application/json
 |-----------------|-------|---------------------------|
 | template-name   | array | list versions by template |
 
-```json
+```jsonBody:
+* name - unique name in project
 {
   "mysql-wordpress": [
     "latest"
