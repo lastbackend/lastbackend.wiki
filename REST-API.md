@@ -643,8 +643,7 @@ HTTP/1.1 200 OK
 |-----------------|-------|---------------------------|
 | template-name   | array | list versions by template |
 
-```jsonBody:
-* name - unique name in project
+```json
 {
   "mysql-wordpress": [
     "latest"
