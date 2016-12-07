@@ -1,4 +1,4 @@
 **Documentation**
 * [[Getting Started]]
-* [[REST API]]
+* [[API Reference]]
 * [[CLI]]
