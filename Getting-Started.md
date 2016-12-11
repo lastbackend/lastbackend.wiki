@@ -2,7 +2,6 @@
 
 ```bash
 $ git clone git@github.com:lastbackend/lastbackend.git
-$ cd lastbackend/cmd/daemon
 $ make deps && make build && make install
 ```
 
