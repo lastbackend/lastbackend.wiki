@@ -95,7 +95,7 @@ ID                                    Name  Created     Updated
 ### Update project
 To update a project:
 ```
-$ lb project lbproject update --name=newname --desc="new description"
+$ lb project <project_name> update --name=newname --desc="newdescription"
 Successful
 ```
 
