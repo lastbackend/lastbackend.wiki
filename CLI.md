@@ -60,16 +60,18 @@ $ lb project <project_name> --description="<description>" create
 To get a project info:
 ```
 $ lb project <project_name> inspect
- ID                                    Name  Created     Updated    
- 51b551f3-1821-464c-bb8a-bbd23aea3c56  demo  2016-11-28  2016-11-28 
+ID 51b551f3-1821-464c-bb8a-bbd23aea3c56
+Name demo
+Created 2016-11-28
+Updated 2016-11-28 
 ```
 
 ### Viewing projects
 When viewing projects, you are restricted to seeing only the projects you have access to view based on the authorization policy.
 To view a projects info:
 ```
-$ lb projects
-ID                                    Name          Created     Updated    
+$ lb projects 
+ID                                    Name          Created     Updated
 51b551f3-1821-464c-bb8a-bbd23aea3c56  test          2016-11-28  2016-11-28 
 442c66f1-0000-408f-80ac-79f5ed765230  test-project  2016-11-26  2016-11-26 
 d9cb1c6a-c87e-4c37-a5a0-bafe95b005c8  test2         2016-11-26  2016-11-26 
