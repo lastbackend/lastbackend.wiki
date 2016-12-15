@@ -234,12 +234,8 @@ Errors:
 POST /project HTTP/1.1
 Authorization: Bearer <token>
 {
-  "name": "test-project"
+  "name": "test-project",
   "description": "this description info about this project"
-  "template": {
-    "name": "mysql-wordpress",
-    "version": "latest"
-  }
 }
 ```
 
