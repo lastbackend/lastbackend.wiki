@@ -88,7 +88,7 @@ The project <project_name> was selected as the current
 To view current a project:
 ```
 $ lb project current
-ID                                    Name  Created     Updated    
+ID                                    Name  Created     Updated
 51b551f3-1821-464c-bb8a-bbd23aea3c56  test  2016-11-28  2016-11-28 
 ```
 
@@ -113,7 +113,7 @@ $ lb service <service_name> create
 To view a service info:
 ```
 $ lb service <service_name> inspect
-ID                                    Name  Created     Updated    
+ID                                    Name  Created     Updated
 10fd33e5-e84b-4680-aea8-3ad143a40e09  demo  2016-11-29  2016-11-30 
 ```
 
@@ -122,7 +122,7 @@ When viewing services, you are restricted to seeing only the services you have a
 To view a services info:
 ```
 $ lb services
-ID                                    Name  Created     Updated    
+ID                                    Name  Created     Updated
 10fd33e5-e84b-4680-aea8-3ad143a40e09  demo  2016-11-29  2016-11-30 
 ```
 
@@ -152,6 +152,6 @@ When viewing templates, you are restricted to seeing only the services you have 
 To view a templates info:
 ```
 $ lb templates
-Name             Version  
-mysql-wordpress  latest   
+Name             Version
+mysql-wordpress  latest
 ```
