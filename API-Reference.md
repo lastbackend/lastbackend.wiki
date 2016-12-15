@@ -229,6 +229,33 @@ Errors:
 * BAD_PARAMETER_NAME
 * NAME_NOT_UNIQUE
 
+**`REQUEST`**
+```bash
+POST /project HTTP/1.1
+Authorization: Bearer <token>
+{
+  "name": "test-project"
+  "description": "this description info about this project"
+  "template": {
+    "name": "mysql-wordpress",
+    "version": "latest"
+  }
+}
+```
+
+**`RESPONSE`**
+```bash
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
+  "name": "test-project",
+  "description": "this description info about this project",
+  "created": "2014-01-16T07:38:28.45Z",
+  "updated": "2014-01-16T07:38:28.45Z"
+}
+```
+
 ***
 
 ### Get
