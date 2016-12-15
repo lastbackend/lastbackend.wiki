@@ -92,6 +92,13 @@ ID                                    Name  Created     Updated
 51b551f3-1821-464c-bb8a-bbd23aea3c56  test  2016-11-28  2016-11-28 
 ```
 
+### Update project
+To update a project:
+```
+$ lb project lbproject update --name=newname --desc="new description"
+Successful
+```
+
 ### Deleting a project
 When you delete a project, the server updates the project status to Terminating from Active. The server then clears all content from a project that is Terminating before finally removing the project.
 While a project is in Terminating status, a user cannot add new content to the project.
