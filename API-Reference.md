@@ -430,6 +430,9 @@ HTTP/1.1 200 OK
 ### Create
 **Request parameters:**
 
+Query:
+* project - unique identificator or project name
+
 Body:
 * name - unique name in project
 
@@ -455,7 +458,7 @@ Errors:
 
 **`REQUEST`**
 ```bash
-POST /service HTTP/1.1
+POST /project/{project}/service HTTP/1.1
 Authorization: Bearer <token>
 {
   "name": "test-service"
@@ -479,7 +482,8 @@ Content-Type: application/json
 **Request parameters:**
 
 Query:
-* id - unique identificator or service name
+* project - unique identificator or project name
+* service - unique identificator or service name
 
 **Response parameters:**
 
@@ -496,7 +500,7 @@ Errors:
 
 **`REQUEST`**
 ```bash
-GET /service/{id} HTTP/1.1
+GET /project/{project}/service/{service} HTTP/1.1
 Authorization: Bearer <token>
 ```
 
@@ -516,6 +520,9 @@ Content-Type: application/json
 ### List
 **Response parameters:**
 
+Query:
+* project - unique identificator or project name
+
 Status codes:
 * 200 – no error
 * 401 – access denied
@@ -527,7 +534,7 @@ Errors:
 
 **`REQUEST`**
 ```bash
-GET /service HTTP/1.1
+GET /project/{project}/service HTTP/1.1
 Authorization: Bearer <token>
 ```
 
@@ -546,6 +553,10 @@ Content-Type: application/json
 
 ### Update
 **Request parameters:**
+
+Query:
+* project - unique identificator or project name
+* service - unique identificator or service name
 
 Body:
 * name - unique name in project
@@ -570,7 +581,7 @@ Errors:
 
 **`REQUEST`**
 ```bash
-PUT /service/{id} HTTP/1.1
+PUT /project/{project}/service/{service} HTTP/1.1
 Authorization: Bearer <token>
 {
   "name": "test-new-service"
@@ -594,6 +605,7 @@ Content-Type: application/json
 **Request parameters:**
 
 Query:
+* project - unique identificator or project name
 * id - unique identificator or service name
 
 **Response parameters:**
@@ -611,7 +623,7 @@ Errors:
 
 **`REQUEST`**
 ```bash
-DELETE /service/{id} HTTP/1.1
+DELETE /project/{project}/service/{service} HTTP/1.1
 Authorization: Bearer <token>
 ```
 
