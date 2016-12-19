@@ -110,11 +110,6 @@ $ lb project <project_name> remove
 
 # Service
 
-### Creating new service
-You can create a new service using the next command:
-```
-$ lb service <service_name> create
-```
 
 ### View a service info
 To view a service info:
