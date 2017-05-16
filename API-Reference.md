@@ -1,205 +1,32 @@
 # Overview
-The LB Origin API exposes operations for managing an enterprise Kubernetes cluster, including security and user management, service deployments, image and source builds, HTTP(s) routing, and project management.
+The LB Origin API exposes operations for managing a Last.Backend cluster, including namespace management, services, image and source builds, HTTP(s) routing, and dns management.
 
-> [User](https://github.com/lastbackend/lastbackend/wiki/API-Reference#user) <br>
-> [Project](https://github.com/lastbackend/lastbackend/wiki/API-Reference#project) <br>
+> [Namespace](https://github.com/lastbackend/lastbackend/wiki/API-Reference#namespace) <br>
 > [Service](https://github.com/lastbackend/lastbackend/wiki/API-Reference#service) <br>
 > [Tempalte](https://github.com/lastbackend/lastbackend/wiki/API-Reference#template) <br>
 
 
-# User
+***
+
+
+# Namespace
 ### Object structure
-**Paramrters:**
+**Parameters:**
 
-|     Name     |   Type  |                     Description                     |
-|--------------|---------|-----------------------------------------------------|
-| id           | string  | unique identificator                                |
-| username     | string  | account name                                        |
-| email        | string  | account email                                       |
-| gravatar     | string  | gravatar hash identificator                         |
-| balance      | float   | information about account balance                   |
-| organization | boolean | type account                                        |
-| profile      | object  | information about account profile                   |
-| created      | string  | informationwhen about the account was created       |
-| updated      | string  | information when about the account was last updated |
-
-**Profile:**
-
-|     Name     |   Type  |                                  Description                                  |
-|--------------|---------|-------------------------------------------------------------------------------|
-| first_name   | string  | personal name or organization name if account have organization type          |
-| last_name    | string  | a surname or family name or not using if account have organization type       |
-| company      | string  | company name where you working or not using if account have organization type |
-
-```json
-{
-  "id": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
-  "username": "demo",
-  "email": "demo@lastbackend.com",
-  "gravatar": "e496e1534d71eabe640f6a0d0440c2c0",
-  "balance": 10.0,
-  "organization": false,
-  "profile": {
-    "first_name": "Jacob",
-    "last_name": "Wilson",
-    "company": "Last.Backend"
-  },
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
-}
-```
-
-***
-
-### Sign up
-**Request parameters:**
-
-Body:
-* username - name that uniquely identifies you in system
-* email - your e-mail address
-* password - a secret word or phrase that must be used to gain admission to a platform
-
-**Response parameters:**
-
-Status codes:
-* 200 – no error
-* 400 – incorrect json
-* 406 – bad parameter
-* 500 – server error
-
-Errors:
-* INCORRECT_JSON
-* BAD_PARAMETER_USERNAME
-* BAD_PARAMETER_EMAIL
-* BAD_PARAMETER_PASSWORD
-* USERNAME_NOT_UNIQUE
-* EMAIL_NOT_UNIQUE
-* INTERNAL_SERVER_ERROR
-
-**`REQUEST`**
-```bash
-POST /user HTTP/1.1
-Content-Type: application/json
-{
-  "username": "demo",
-  "email": "demo@lastbackend.com",
-  "password": "Aup7TLTJmh"
-}
-```
-**`RESPONSE`**
-```bash
-HTTP/1.1 200 OK
-Content-Type: application/json
-{
-  "token": "<token>"
-}
-```
-
-### Sign in
-**Request parameters:**
-
-Body:
-* login - username or email
-* password - a secret word or phrase that must be used to gain admission to a system
-
-**Response parameters:**
-
-Status codes:
-* 200 – no error
-* 400 – incorrect json
-* 401 – access denied
-* 406 – bad parameter
-* 500 – server error
-
-Errors:
-* ACCESS_DENIED
-* INCORRECT_JSON
-* BAD_PARAMETER_LOGIN
-* BAD_PARAMETER_PASSWORD
-* INTERNAL_SERVER_ERROR
-
-**`REQUEST`**
-```bash
-POST /session HTTP/1.1
-Content-Type: application/json
-{
-  "login": "demo",
-  "password": "Aup7TLTJmh"
-}
-```
-**`RESPONSE`**
-```bash
-HTTP/1.1 200 OK
-Content-Type: application/json
-{
-  "token": "<token>"
-}
-```
-
-### Get
-**Response parameters:**
-
-Status codes:
-* 200 – no error
-* 401 – access denied
-* 404 – not found
-* 500 – server error
-
-Errors:
-* ACCESS_DENIED
-* USER_NOT_FOUND
-* INTERNAL_SERVER_ERROR
-
-**`REQUEST`**
-```bash
-GET /user HTTP/1.1
-Authorization: Bearer <token>
-```
-
-**`RESPONSE`**
-```bash
-HTTP/1.1 200 OK
-Content-Type: application/json
-{
-  "id": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
-  "username": "demo",
-  "email": "demo@lastbackend.com",
-  "gravatar": "e496e1534d71eabe640f6a0d0440c2c0",
-  "balance": 10.0,
-  "organization": false,
-  "profile": {
-    "first_name": "Jacob",
-    "last_name": "Wilson",
-    "company": "Last.Backend"
-  },
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
-}
-```
-
-***
-***
-
-
-# Project
-### Object structure
-**Paramrters:**
-
-| Name        | Type   | Description                                         |
-|-------------|--------|-----------------------------------------------------|
-| id          | string | unique identificator                                |
-| user        | string | user unique identificator                           |
-| name        | string | project name                                        |
-| description | string | project description                                 |
-| created     | string | information when about the project was created      |
-| updated     | string | information when about the project was last updated |
+| Name        | Type   | Description                                           |
+|-------------|--------|-------------------------------------------------------|
+| id          | string | unique identificator                                  |
+| name        | string | namespace name                                        |
+| description | string | namespace description                                 |
+| created     | string | information when about the namespace was created      |
+| updated     | string | information when about the namespace was last updated |
 
 ```json
 {
   "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
   "user": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
-  "name": "test-project",
-  "description": "test-project description",
+  "name": "test-ns",
+  "description": "test-ns description",
   "created": "2014-01-16T07:38:28.45Z",
   "updated": "2014-01-16T07:38:28.45Z"
 }
@@ -211,8 +38,8 @@ Content-Type: application/json
 **Request parameters:**
 
 Body:
-* name - project unique name
-* description - project description info
+* name - namespace unique name
+* description - namespace description info
 
 **Response parameters:**
 
@@ -231,11 +58,11 @@ Errors:
 
 **`REQUEST`**
 ```bash
-POST /project HTTP/1.1
+POST /namespace HTTP/1.1
 Authorization: Bearer <token>
 {
-  "name": "test-project",
-  "description": "this description info about this project"
+  "name": "test-ns",
+  "description": "this description info about this namespace"
 }
 ```
 
@@ -245,8 +72,8 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 {
   "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-project",
-  "description": "this description info about this project",
+  "name": "test-ns",
+  "description": "this description info about this namespace",
   "created": "2014-01-16T07:38:28.45Z",
   "updated": "2014-01-16T07:38:28.45Z"
 }
