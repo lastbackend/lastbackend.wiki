@@ -9,12 +9,12 @@ $ make deps && make build && make install
 
 ### Daemon
 ```bash
-$ lastbackend daemon --debug --config <path>/config.yml
+$ lbd
 ```
 
 ### CLI
 ```bash
-$ lb -H http://localhost:3000 signup
+$ lbc --help
 ```
 
 ### Other commands
