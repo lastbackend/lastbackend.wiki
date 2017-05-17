@@ -1,3 +1,5 @@
+![Last.Backend](https://raw.githubusercontent.com/lastbackend/lastbackend/master/docs/assets/infrastructure.png)
+
 ## Building
 
 ```bash
