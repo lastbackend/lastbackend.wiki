@@ -3,8 +3,6 @@ The LB Origin API exposes operations for managing a Last.Backend cluster, includ
 
 > [Namespace](https://github.com/lastbackend/lastbackend/wiki/API-Reference#namespace) <br>
 > [Service](https://github.com/lastbackend/lastbackend/wiki/API-Reference#service) <br>
-> [Tempalte](https://github.com/lastbackend/lastbackend/wiki/API-Reference#template) <br>
-
 
 ***
 
@@ -15,7 +13,6 @@ The LB Origin API exposes operations for managing a Last.Backend cluster, includ
 
 | Name        | Type   | Description                                           |
 |-------------|--------|-------------------------------------------------------|
-| id          | string | unique identificator                                  |
 | name        | string | namespace name                                        |
 | description | string | namespace description                                 |
 | created     | string | information when about the namespace was created      |
@@ -23,12 +20,12 @@ The LB Origin API exposes operations for managing a Last.Backend cluster, includ
 
 ```json
 {
-  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "user": "7e8514c7-979a-4261-a0b8-9fbe0ea111f9",
-  "name": "test-ns",
-  "description": "test-ns description",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+  "meta": {
+    "name": "test-ns",
+    "description": "this description info about this namespace",
+    "created": "2017-01-20T22:13:04.596267094+03:00",
+    "updated": "2017-03-11T10:10:04.506267142+03:00"
+  }
 }
 ```
 
@@ -44,14 +41,12 @@ Body:
 **Response parameters:**
 
 Status codes:
-* 200 – no error
+* 200 – ok
 * 400 – incorrect json
-* 401 – access denied
 * 406 – bad parameter
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * INCORRECT_JSON
 * BAD_PARAMETER_NAME
 * NAME_NOT_UNIQUE
@@ -59,7 +54,6 @@ Errors:
 **`REQUEST`**
 ```bash
 POST /namespace HTTP/1.1
-Authorization: Bearer <token>
 {
   "name": "test-ns",
   "description": "this description info about this namespace"
@@ -71,11 +65,12 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-ns",
-  "description": "this description info about this namespace",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+  "meta": {
+    "name": "test-ns",
+    "description": "this description info about this namespace",
+    "created": "2017-01-20T22:13:04.596267094+03:00",
+    "updated": "2017-03-11T10:10:04.506267142+03:00"
+  }
 }
 ```
 
@@ -85,25 +80,22 @@ Content-Type: application/json
 **Request parameters:**
 
 Query:
-* id - unique identificator or unique name
+* namespace - namespace unique name
 
 **Response parameters:**
 
 Status codes:
-* 200 – no error
-* 401 – access denied
+* 200 – ok
 * 404 – not found
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
-* PROJECT_NOT_FOUND
+* NAMESPACE_NOT_FOUND
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-GET /project/{id} HTTP/1.1
-Authorization: Bearer <token>
+GET /namespace/{namespace} HTTP/1.1
 ```
 
 **`RESPONSE`**
@@ -111,30 +103,30 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-project",
-  "description": "this description info about this project",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+  "meta": {
+    "name": "test-ns",
+    "description": "this description info about this namespace",
+    "created": "2017-01-20T22:13:04.596267094+03:00",
+    "updated": "2017-03-11T10:10:04.506267142+03:00"
+  }
 }
 ```
+
+***
 
 ### List
 **Response parameters:**
 
 Status codes:
-* 200 – no error
-* 401 – access denied
+* 200 – ok
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-GET /project HTTP/1.1
-Authorization: Bearer <token>
+GET /namespace HTTP/1.1
 ```
 
 **`RESPONSE`**
@@ -142,47 +134,42 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 [{
-  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-project",
-  "description": "this description info about this project",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+   "meta": {
+     "name": "test-ns",
+     "description": "this description info about this namespace",
+     "created": "2017-01-20T22:13:04.596267094+03:00",
+     "updated": "2017-03-11T10:10:04.506267142+03:00"
+   }
 }]
 ```
+
+***
 
 ### Update
 **Request parameters:**
 
 Query:
-* id - unique identificator or project name
+* namespace - namespace unique name
 
 Body:
-* name - project unique name
-* description - project description info
+* description - namespace description info
 
 **Response parameters:**
 
 Status codes:
-* 200 – no error
+* 200 – ok
 * 400 – incorrect json
-* 401 – access denied
-* 406 – bad parameter
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * INCORRECT_JSON
-* BAD_PARAMETER_NAME
-* NAME_NOT_UNIQUE
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-PUT /project/{id} HTTP/1.1
-Authorization: Bearer <token>
+PUT /namespace/{namespace} HTTP/1.1
 {
-  "name": "test-new-project",
-  "description": "this new description info about this project"
+  "description": "this new description info about this namespace"
 }
 ```
 
@@ -191,42 +178,73 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-  "id": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-new-project",
-  "description": "this new description info about this project",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
-}
+   "meta": {
+     "name": "test-ns",
+     "description": "this new description info about this namespace",
+     "created": "2017-01-20T22:13:04.596267094+03:00",
+     "updated": "2017-05-11T10:10:04.506267142+03:00"
+   }
+ }
 ```
+
+***
 
 ### Remove
 **Request parameters:**
 
 Query:
-* id - unique identificator or project name
+* namespace - namespace unique name
 
 **Response parameters:**
 
 Status codes:
-* 200 – no error
-* 401 – access denied
+* 200 – ok
 * 404 – not found
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
-* PROJECT_NOT_FOUND
+* NAMESPACE_NOT_FOUND
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-DELETE /project/{id} HTTP/1.1
-Authorization: Bearer <token>
+DELETE /namespace/{namespace} HTTP/1.1
 ```
 
 **`RESPONSE`**
 ```bash
 HTTP/1.1 200 OK
+```
+
+***
+
+### Activity (coming soon)
+**Request parameters:**
+
+Query:
+* namespace - namespace unique name
+
+**Response parameters:**
+
+Status codes:
+* 200 – ok
+* 404 – not found
+* 500 – server error
+
+Errors:
+* NAMESPACE_NOT_FOUND
+* INTERNAL_SERVER_ERROR
+
+**`REQUEST`**
+```bash
+GET /namespace/{namespace}/activity HTTP/1.1
+```
+
+**`RESPONSE`**
+```bash
+HTTP/1.1 200 OK
+Content-Type: application/json
+[]
 ```
 
 ***
@@ -238,17 +256,54 @@ HTTP/1.1 200 OK
 
 | Name    | Type   | Description                  |
 |---------|--------|------------------------------|
-| id      | string | unique identificator         |
-| project | string | project unique identificator |
+| namespace | string | namespace unique identificator |
 | name    | string | service name                 |
+| description    | string | service description                 |
+| replicas    | int | pod count in service                 |
 
 ```json
 {
-  "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
-  "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-service",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+  "meta": {
+    "name": "redis",
+    "description": "demo description",
+    "replicas": 1,
+    "namespace": "demo",
+    "created": "2017-05-20T22:43:33.101059484+03:00",
+    "updated": "2017-05-20T22:43:33.101059607+03:00"
+  },
+  "state": {
+    "state": "started",
+    "status": "",
+    "resources": {
+      "memory": 64
+    },
+    "replicas": {
+      "total": 0,
+      "provision": 0,
+      "ready": 0,
+      "running": 1,
+      "created": 0,
+      "stopped": 0,
+      "errored": 0
+    }
+  },
+  "spec": [
+    {
+      "meta": {
+        "id": "e2864bc8-3970-4a81-ab0e-6d6e40811c1b",
+        "parent": "",
+        "revision": 0,
+        "labels": {},
+        "created": "2017-05-20T22:43:33.101063214+03:00",
+        "updated": "2017-05-20T22:43:33.101063261+03:00"
+      },
+      "memory": 64,
+      "command": "",
+      "image": "redis",
+      "env": null,
+      "ports": []
+    }
+  ]
 }
 ```
 
@@ -258,37 +313,40 @@ HTTP/1.1 200 OK
 **Request parameters:**
 
 Query:
-* project - unique identificator or project name
+* namespace - namespace unique name
 
 Body:
-* name - unique name in project
+* name - unique name in namespace
+* memory - limit memory size for service
 
 **Response parameters:**
 
 Status codes:
-* 200 – no error
+* 200 – ok
 * 400 – incorrect json
-* 401 – access denied
 * 404 – not found
 * 406 – bad parameter
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * TEMPLATE_NOT_FOUND
 * INCORRECT_JSON
 * BAD_PARAMETER_NAME
-* BAD_PARAMETER_PROJECT
+* BAD_PARAMETER_NAMESPACE
 * BAD_PARAMETER_TEMPLATE_NAME
 * NAME_NOT_UNIQUE
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-POST /project/{project}/service HTTP/1.1
-Authorization: Bearer <token>
+POST /namespace/{namespace}/service HTTP/1.1
 {
-  "name": "test-service"
+  "name": "test-dervice",
+  "description": "demo description",
+  "image": "redis",
+  "spec": {
+    "memory": 64
+  }
 }
 ```
 
@@ -297,11 +355,47 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-  "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
-  "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-service",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+  "meta": {
+    "name": "redis",
+    "description": "demo description",
+    "replicas": 1,
+    "namespace": "demo",
+    "created": "2017-05-20T22:43:33.101059484+03:00",
+    "updated": "2017-05-20T22:43:33.101059607+03:00"
+  },
+  "state": {
+    "state": "started",
+    "status": "",
+    "resources": {
+      "memory": 64
+    },
+    "replicas": {
+      "total": 0,
+      "provision": 0,
+      "ready": 0,
+      "running": 1,
+      "created": 0,
+      "stopped": 0,
+      "errored": 0
+    }
+  },
+  "spec": [
+    {
+      "meta": {
+        "id": "e2864bc8-3970-4a81-ab0e-6d6e40811c1b",
+        "parent": "",
+        "revision": 0,
+        "labels": {},
+        "created": "2017-05-20T22:43:33.101063214+03:00",
+        "updated": "2017-05-20T22:43:33.101063261+03:00"
+      },
+      "memory": 64,
+      "command": "",
+      "image": "redis",
+      "env": null,
+      "ports": []
+    }
+  ]
 }
 ```
 
@@ -309,26 +403,23 @@ Content-Type: application/json
 **Request parameters:**
 
 Query:
-* project - unique identificator or project name
-* service - unique identificator or service name
+* namespace - namespace unique name
+* service - service unique name
 
 **Response parameters:**
 
 Status codes:
-* 200 – no error
-* 401 – access denied
+* 200 – ok
 * 404 – not found
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * SERVICE_NOT_FOUND
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-GET /project/{project}/service/{service} HTTP/1.1
-Authorization: Bearer <token>
+GET /namespace/{namespace}/service/{service} HTTP/1.1
 ```
 
 **`RESPONSE`**
@@ -336,11 +427,47 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-  "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
-  "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-service",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+  "meta": {
+    "name": "redis",
+    "description": "demo description",
+    "replicas": 1,
+    "namespace": "demo",
+    "created": "2017-05-20T22:43:33.101059484+03:00",
+    "updated": "2017-05-20T22:43:33.101059607+03:00"
+  },
+  "state": {
+    "state": "started",
+    "status": "",
+    "resources": {
+      "memory": 64
+    },
+    "replicas": {
+      "total": 0,
+      "provision": 0,
+      "ready": 0,
+      "running": 1,
+      "created": 0,
+      "stopped": 0,
+      "errored": 0
+    }
+  },
+  "spec": [
+    {
+      "meta": {
+        "id": "e2864bc8-3970-4a81-ab0e-6d6e40811c1b",
+        "parent": "",
+        "revision": 0,
+        "labels": {},
+        "created": "2017-05-20T22:43:33.101063214+03:00",
+        "updated": "2017-05-20T22:43:33.101063261+03:00"
+      },
+      "memory": 64,
+      "command": "",
+      "image": "redis",
+      "env": null,
+      "ports": []
+    }
+  ]
 }
 ```
 
@@ -348,21 +475,18 @@ Content-Type: application/json
 **Response parameters:**
 
 Query:
-* project - unique identificator or project name
+* namespace - namespace unique name
 
 Status codes:
-* 200 – no error
-* 401 – access denied
+* 200 – ok
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-GET /project/{project}/service HTTP/1.1
-Authorization: Bearer <token>
+GET /namespace/{namespace}/service HTTP/1.1
 ```
 
 **`RESPONSE`**
@@ -370,11 +494,47 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 [{
-  "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
-  "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-service",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+   "meta": {
+     "name": "redis",
+     "description": "demo description",
+     "replicas": 1,
+     "namespace": "demo",
+     "created": "2017-05-20T22:43:33.101059484+03:00",
+     "updated": "2017-05-20T22:43:33.101059607+03:00"
+   },
+   "state": {
+     "state": "started",
+     "status": "",
+     "resources": {
+       "memory": 64
+     },
+     "replicas": {
+       "total": 0,
+       "provision": 0,
+       "ready": 0,
+       "running": 1,
+       "created": 0,
+       "stopped": 0,
+       "errored": 0
+     }
+   },
+   "spec": [
+     {
+       "meta": {
+         "id": "e2864bc8-3970-4a81-ab0e-6d6e40811c1b",
+         "parent": "",
+         "revision": 0,
+         "labels": {},
+         "created": "2017-05-20T22:43:33.101063214+03:00",
+         "updated": "2017-05-20T22:43:33.101063261+03:00"
+       },
+       "memory": 64,
+       "command": "",
+       "image": "redis",
+       "env": null,
+       "ports": []
+     }
+   ]
 }]
 ```
 
@@ -382,36 +542,31 @@ Content-Type: application/json
 **Request parameters:**
 
 Query:
-* project - unique identificator or project name
-* service - unique identificator or service name
+* namespace - namespace unique name
+* service - service unique name
 
 Body:
-* name - unique name in project
+* description - newservice description
 
 **Response parameters:**
 
 Status codes:
-* 200 – no error
+* 200 – ok
 * 400 – incorrect json
-* 401 – access denied
 * 404 – not found
 * 406 – bad parameter
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * TEMPLATE_NOT_FOUND
 * INCORRECT_JSON
-* BAD_PARAMETER_NAME
-* NAME_NOT_UNIQUE
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-PUT /project/{project}/service/{service} HTTP/1.1
-Authorization: Bearer <token>
+PUT /namespace/{namespace}/service/{service} HTTP/1.1
 {
-  "name": "test-new-service"
+  "description": "new demo description"
 }
 ```
 
@@ -420,11 +575,47 @@ Authorization: Bearer <token>
 HTTP/1.1 200 OK
 Content-Type: application/json
 {
-  "id": "e92a93b5-374b-4d3c-a094-f510666a663d",
-  "project": "ef3ad1ff-4b9a-4d1c-9bf7-6095e0cafd74",
-  "name": "test-new-service",
-  "created": "2014-01-16T07:38:28.45Z",
-  "updated": "2014-01-16T07:38:28.45Z"
+  "meta": {
+    "name": "redis",
+    "description": "new demo description",
+    "replicas": 1,
+    "namespace": "demo",
+    "created": "2017-05-20T22:43:33.101059484+03:00",
+    "updated": "2017-05-20T22:43:33.101059607+03:00"
+  },
+  "state": {
+    "state": "started",
+    "status": "",
+    "resources": {
+      "memory": 64
+    },
+    "replicas": {
+      "total": 0,
+      "provision": 0,
+      "ready": 0,
+      "running": 1,
+      "created": 0,
+      "stopped": 0,
+      "errored": 0
+    }
+  },
+  "spec": [
+    {
+      "meta": {
+        "id": "e2864bc8-3970-4a81-ab0e-6d6e40811c1b",
+        "parent": "",
+        "revision": 0,
+        "labels": {},
+        "created": "2017-05-20T22:43:33.101063214+03:00",
+        "updated": "2017-05-20T22:43:33.101063261+03:00"
+      },
+      "memory": 64,
+      "command": "",
+      "image": "redis",
+      "env": null,
+      "ports": []
+    }
+  ]
 }
 ```
 
@@ -432,61 +623,23 @@ Content-Type: application/json
 **Request parameters:**
 
 Query:
-* project - unique identificator or project name
-* id - unique identificator or service name
+* namespace - namespace unique name
+* service - service unique name
 
 **Response parameters:**
 
 Status codes:
-* 200 – no error
-* 401 – access denied
+* 200 – ok
 * 404 – not found
 * 500 – server error
 
 Errors:
-* ACCESS_DENIED
 * SERVICE_NOT_FOUND
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-DELETE /project/{project}/service/{service} HTTP/1.1
-Authorization: Bearer <token>
-```
-
-**`RESPONSE`**
-```bash
-HTTP/1.1 200 OK
-```
-
-### Deploy
-**Request parameters**
-
-Body:
-* project - unique project id
-* target - template:version or url for git repo
-
-**Response parameters:**
-
-Status codes:
-* 200 – no error
-* 400 - incorrect json
-* 401 - access denied
-* 404 - not found
-* 406 - bad parameter
-* 500 – server error
-
-Errors:
-* ACCESS_DENIED
-* INCORRECT_JSON
-* BAD_PARAMETER_PROJECT
-* BAD_PARAMETER_TARGET
-* PROJECT_NOT_FOUND
-* INTERNAL_SERVER_ERROR
-
-**`REQUEST`**
-```bash
-POST /deploy HTTP/1.1
+DELETE /namespace/{namespace}/service/{service} HTTP/1.1
 ```
 
 **`RESPONSE`**
@@ -495,54 +648,67 @@ HTTP/1.1 200 OK
 ```
 
 ***
-***
 
-# Template
-### Object structure
-**Paramrters:**
+### Logs
+**Request parameters:**
 
-|       Name      |  Type |        Description        |
-|-----------------|-------|---------------------------|
-| template-name   | array | list versions by template |
+Query:
+* namespace - unique unique name
+* service - unique unique name
+* pod - pod unique name
+* container - container id
 
-```json
-{
-  "mysql-wordpress": [
-    "latest"
-  ],
-  "nodesjs-mongodb": [
-    "latest"
-  ]
-}
-```
-
-***
-
-### List
 **Response parameters:**
 
 Status codes:
-* 200 – no error
+* 200 – ok
+* 404 – not found
 * 500 – server error
 
 Errors:
+* NAMESPACE_NOT_FOUND
+* SERVICE_NOT_FOUND
 * INTERNAL_SERVER_ERROR
 
 **`REQUEST`**
 ```bash
-GET /template HTTP/1.1
+GET /namespace/{namespace}/service/{service}/logs?pod={pod}&container={container} HTTP/1.1
+```
+
+**`RESPONSE`**
+```bash
+{stream}
+```
+
+***
+
+### Activity (coming soon)
+**Request parameters:**
+
+Query:
+* namespace - unique unique name
+* service - unique unique name
+
+**Response parameters:**
+
+Status codes:
+* 200 – ok
+* 404 – not found
+* 500 – server error
+
+Errors:
+* NAMESPACE_NOT_FOUND
+* SERVICE_NOT_FOUND
+* INTERNAL_SERVER_ERROR
+
+**`REQUEST`**
+```bash
+GET /namespace/{namespace}/service/{service}/activity HTTP/1.1
 ```
 
 **`RESPONSE`**
 ```bash
 HTTP/1.1 200 OK
 Content-Type: application/json
-{
-  "mysql-wordpress": [
-    "latest"
-  ],
-  "nodesjs-mongodb": [
-    "latest"
-  ]
-}
+[]
 ```
